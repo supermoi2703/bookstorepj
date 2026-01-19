@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký tài khoản{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5"> <div class="card shadow-sm p-4">
+
+            <h3 class="text-center mb-4">📝 Đăng ký tài khoản</h3>
+
+            {% if error %}
+                <div class="alert alert-danger text-center">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Tên đăng nhập</label>
+                    <input type="text" 
+                           name="username" 
+                           class="form-control" 
+                           placeholder="Chọn tên đăng nhập" 
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ Email</label>
+                    <input type="email" 
+                           name="email" 
+                           class="form-control" 
+                           placeholder="name@example.com" 
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" 
+                           name="password" 
+                           class="form-control" 
+                           placeholder="Nhập mật khẩu (ít nhất 8 ký tự)" 
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Xác nhận mật khẩu</label>
+                    <input type="password" 
+                           name="confirm_password" 
+                           class="form-control" 
+                           placeholder="Nhập lại mật khẩu" 
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Đăng ký ngay
+                </button>
+            </form>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                Đã có tài khoản? 
+                <a href="{% url 'login' %}">Đăng nhập tại đây</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

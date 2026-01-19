@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>🛒 Giỏ hàng của bạn</h2>
+    <hr>
+
+    {% if items %}
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tên sách</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.book.title }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.book.price }} đ</td>
+                        <td>
+                            {% widthratio item.book.price 1 item.quantity %} đ
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">Giỏ hàng của bạn đang trống!</div>
+    {% endif %}
+
+    <a href="{% url 'book_list' %}" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>
+{% endblock %}
