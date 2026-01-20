@@ -1,28 +1,42 @@
-# bookstorepj
-Môn: kiến trúc và thiết kế phần mềm
-Công nghệ: Python 3.11, Django, MySQL
+# 📚 BookStorePJ  
+**Môn:** Kiến trúc và Thiết kế Phần mềm  
+**Công nghệ:** Python 3.11, Django, MySQL  
 
 Dự án được triển khai theo 3 kiến trúc phần mềm:
-🅰️ Monolithic Django
-🅱️ Clean Architecture (Django + Domain Layer)
-🅾️ Microservices (Multiple Django Services)
 
-YÊU CẦU MÔI TRƯỜNG CHUNG
-Python >= 3.10 (khuyến nghị 3.11.4 trở lên)
-MySQL Server
-pip, virtualenv
-VS Code
+- 🅰️ Monolithic Django  
+- 🅱️ Clean Architecture (Django + Domain Layer)  
+- 🅾️ Microservices (Multiple Django Services)  
 
-🅰️A. CHẠY DỰ ÁN THEO KIẾN TRÚC MONOLITHIC
-Cấu trúc thư mục
+---
+
+## 🔧 YÊU CẦU MÔI TRƯỜNG CHUNG
+
+- Python >= 3.10 (khuyến nghị 3.11.4 trở lên)  
+- MySQL Server  
+- pip, virtualenv  
+- VS Code  
+
+---
+
+## 🅰️ A. CHẠY DỰ ÁN THEO KIẾN TRÚC MONOLITHIC  
+
+### 📁 Cấu trúc thư mục
+
+```
 bookstore_mono/
- ├── manage.py
- ├── bookstore/
- ├── accounts/
- ├── books/
- └── cart/
+├── manage.py
+├── bookstore/
+├── accounts/
+├── books/
+└── cart/
 
-1️⃣ Tạo và kích hoạt môi trường ảo
+
+---
+
+### 1️⃣ Tạo và kích hoạt môi trường ảo
+
+```bash
 python -m venv venv
 venv\Scripts\activate
 
@@ -43,11 +57,15 @@ DATABASES = {
 }
 
 4️⃣ Tạo database trong MySQL
+
 CREATE DATABASE bookstore_mono CHARACTER SET utf8mb4;
 
 5️⃣ Migrate & chạy server
+
 python manage.py makemigrations
+
 python manage.py migrate
+
 python manage.py createsuperuser
 python manage.py runserver
 
